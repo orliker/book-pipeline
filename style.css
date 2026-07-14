@@ -1,0 +1,178 @@
+/* ======================================================================
+   EL CREADOR — hoja de estilo editorial premium (6 x 9 in)
+   Tipografía literaria + paginación Paged.js. La decoración mágica
+   la inyecta decorate.js dentro de los MÁRGENES (nunca sobre el texto).
+   ====================================================================== */
+
+:root{
+  --ink:        #201d26;   /* tinta cálida casi negra */
+  --ink-soft:   #4a4653;
+  --paper:      #faf8f3;   /* crema muy tenue, sensación de libro */
+  --rule:       #b9b3c4;
+}
+
+/* ---- Geometría de página y márgenes espejo (encuadernación) ---------- */
+@page{
+  size: 6in 9in;
+  margin: 58pt 50pt 60pt 62pt;   /* top right bottom left */
+  background: var(--paper);
+  /* numeración y ornamentos los dibuja el handler en SVG */
+}
+@page:right{ margin-left: 62pt; margin-right: 50pt; }  /* recto: lomo a la izq. */
+@page:left { margin-left: 50pt; margin-right: 62pt; }  /* verso */
+
+html{ font-size: 10.5pt; }
+body{
+  font-family: "Constantia", "Cambria", "Palatino Linotype", Georgia, serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.56;
+  text-rendering: optimizeLegibility;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Asegura que el texto quede SIEMPRE por encima de la decoración svg */
+.pagedjs_page_content{ position: relative; z-index: 3; }
+.pagedjs_margin{ z-index: 3; }
+
+/* ---------------------------- CUERPO ---------------------------------- */
+.body{
+  hyphens: auto; -webkit-hyphens: auto;
+  hyphenate-limit-chars: 5 2 2;
+}
+.body p{
+  margin: 0 0 .30em 0;
+  text-align: justify;
+  text-indent: 1.15em;
+  orphans: 2; widows: 2;
+  word-spacing: -0.01em;
+}
+.body p.first{ text-indent: 0; }
+
+/* Capitular (drop cap) en el primer párrafo del capítulo */
+.chapter .body p.first::first-letter{
+  font-family: "Cambria", "Constantia", Georgia, serif;
+  float: left;
+  font-size: 3.05em;
+  line-height: .82;
+  padding: .02em .09em 0 0;
+  margin-right: .02em;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ------------------------- CABECERA DE CAPÍTULO ----------------------- */
+.chapter{ break-before: page; }
+.ch-head{
+  padding-top: 34pt;
+  margin-bottom: 20pt;
+  text-align: center;
+}
+.ch-num{
+  font-size: 9pt;
+  letter-spacing: .30em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 8pt;
+  padding-left: .30em;
+}
+.ch-title{
+  font-family: "Cambria", "Constantia", Georgia, serif;
+  font-weight: 700;
+  font-size: 20pt;
+  line-height: 1.14;
+  margin: 0 auto 4pt;
+  max-width: 88%;
+}
+.ch-sub{
+  font-style: italic;
+  font-size: 10pt;
+  color: var(--ink-soft);
+  text-indent: 0;
+  margin: 6pt auto 0;
+  max-width: 82%;
+}
+/* Espacio donde el handler dibuja el separador ornamental */
+.ch-rule{ height: 26pt; margin: 12pt auto 0; }
+
+/* --------------------------- PÁGINAS DE PARTE ------------------------- */
+.part{ break-before: page; }
+.part-inner{
+  /* centrado vertical aproximado dentro de la caja de texto */
+  padding-top: 210pt;
+  text-align: center;
+}
+.part-label{
+  font-size: 12pt;
+  letter-spacing: .40em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding-left: .40em;
+  margin-bottom: 16pt;
+}
+.part-title{
+  font-family: "Cambria", "Constantia", Georgia, serif;
+  font-weight: 700;
+  font-size: 29pt;
+  line-height: 1.1;
+  margin: 0 auto;
+  max-width: 84%;
+}
+.part-rule{ height: 30pt; margin: 16pt auto 14pt; }
+.part-sub{
+  font-style: italic;
+  font-size: 11.5pt;
+  color: var(--ink-soft);
+  max-width: 72%;
+  margin: 0 auto;
+}
+
+/* ---------------------------- PORTADA --------------------------------- */
+.title-page{ break-after: page; height: 100%; text-align: center; }
+.tp-top{ height: 120pt; }
+.tp-bottom{ height: 150pt; }
+.tp-center{ padding-top: 40pt; }
+.tp-title{
+  font-family: "Cambria", "Constantia", Georgia, serif;
+  font-weight: 700;
+  font-size: 42pt;
+  letter-spacing: .06em;
+  margin: 0 0 22pt;
+}
+.tp-arc{
+  font-size: 12pt; letter-spacing: .42em; text-transform: uppercase;
+  color: var(--ink-soft); padding-left: .42em; margin-bottom: 12pt;
+}
+.tp-sub{
+  font-family: "Cambria", "Constantia", Georgia, serif;
+  font-style: italic; font-size: 18pt; color: var(--ink);
+}
+
+/* ----------------------------- APÉNDICE / TABLA ---------------------- */
+.map{ break-before: page; }
+table.adapt{
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14pt;
+  font-size: 9.4pt;
+  break-inside: avoid;   /* evita que Paged.js pierda la última fila */
+}
+table.adapt tr, table.adapt thead{ break-inside: avoid; }
+table.adapt th, table.adapt td{
+  text-align: left;
+  vertical-align: top;
+  padding: 5.5pt 8pt;
+  border-bottom: .5pt solid var(--rule);
+}
+table.adapt thead th{
+  font-variant: small-caps;
+  letter-spacing: .06em;
+  border-bottom: 1pt solid var(--ink-soft);
+}
+table.adapt td.blk{ white-space: nowrap; font-style: italic; color: var(--ink-soft); }
+table.adapt td{ text-indent: 0; }
+
+/* Evita que un título quede huérfano al pie de página */
+.ch-head, .part-inner{ break-inside: avoid; }
+h2.ch-title{ break-after: avoid; }

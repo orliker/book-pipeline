@@ -1,0 +1,188 @@
+/* ======================================================================
+   EL CREADOR · Arco I — Edición premium (Carta 8.5×11 in)
+   Tipografía editorial + Paged.js. Los marcos arcanos ("Matriz de Ley")
+   los dibuja deco2.js en los MÁRGENES; el texto nunca queda cubierto.
+   ====================================================================== */
+
+:root{
+  --ink:      #1d1a22;
+  --ink-soft: #4c4856;
+  --paper:    #fdfcf9;
+  /* variables de ajuste fino por capítulo (las sobreescribe build2) */
+  --lh: 16.6pt;    /* interlineado del cuerpo */
+  --ps: 0.46em;    /* espacio entre párrafos  */
+  --hp: 34pt;      /* aire sobre la cabecera de capítulo */
+}
+
+@page{
+  size: 8.5in 11in;
+  margin: 66pt 72pt 80pt 72pt;
+  background: var(--paper);
+}
+@page cover{ margin: 0; background:#000; }
+
+html{ font-size: 11pt; }
+body{
+  font-family: "Times New Roman", "Tinos", Georgia, serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: var(--lh);
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* el texto SIEMPRE por encima de la decoración */
+.pagedjs_page_content{ position: relative; z-index: 3; }
+.pagedjs_margin{ z-index: 3; }
+
+/* ------------------------------ PORTADA ------------------------------ */
+section.cover{ page: cover; height: 100%; }
+section.cover img{
+  width: 100%; height: 100%;
+  display: block;
+  object-fit: fill;           /* reproduce la portada de la edición actual */
+}
+
+/* --------------------------- PÁGINA LEGAL ---------------------------- */
+section.legal{ break-before: page; }
+.legal-inner{ padding-top: 96pt; }
+.legal-title{
+  font-weight: 700; font-size: 21pt; text-align: center;
+  letter-spacing: .05em; margin: 0 0 10pt;
+}
+.legal-arc{
+  text-align: center; font-weight: 700; font-size: 13pt;
+  margin: 0 0 8pt;
+}
+.legal-author{ text-align: center; font-size: 11.5pt; margin: 0 0 26pt; }
+.legal-sep{ width: 200pt; height: 0; border-top: .6pt solid #9aa6c8; margin: 0 auto 26pt; }
+.legal p{ font-size: 9.8pt; line-height: 1.55; margin: 0 0 9pt; text-align: justify; }
+.legal p.strong{ font-weight: 700; }
+.legal p.center{ text-align: center; }
+.legal p.ed{ font-style: italic; text-align: center; color: var(--ink-soft); margin-top: 30pt; }
+
+/* --------------------------- PORTADILLA ------------------------------ */
+section.halftitle{ break-before: page; text-align: center; }
+.ht-inner{ padding-top: 200pt; }
+.ht-title{ font-weight: 700; font-size: 30pt; letter-spacing: .05em; margin: 0 0 14pt; }
+.ht-arc{ font-weight: 700; font-size: 15pt; margin: 0 0 12pt; }
+.ht-author{ font-size: 12.5pt; margin: 0 0 34pt; }
+.ht-sep{ width: 220pt; border-top: .6pt solid #9aa6c8; margin: 0 auto 48pt; }
+.ht-epi{
+  font-style: italic; font-size: 11.5pt; color: var(--ink-soft);
+  max-width: 330pt; margin: 0 auto; line-height: 1.7;
+}
+
+/* ----------------------------- CONTENIDO ----------------------------- */
+section.toc{ break-before: page; padding-top: 46pt; }
+.toc h2{
+  font-weight: 700; font-size: 22pt; text-align: center;
+  letter-spacing: .04em; margin: 6pt 0 34pt;
+}
+.toc-cols{ display: flex; gap: 26pt; }
+.toc-col{ flex: 1 1 0; min-width: 0; }
+.toc-col ul{ list-style: none; margin: 0; padding: 0; }
+.toc-col li{ margin: 0 0 11pt; }
+.toc-col a{
+  color: inherit; text-decoration: none;
+  display: flex; align-items: baseline; font-size: 10pt; line-height: 1.4;
+}
+.toc-num{ flex: 0 0 auto; color: var(--ink-soft); margin-right: 4pt; }
+.toc-t{ flex: 0 1 auto; }
+.toc-dots{
+  flex: 1 0 12pt; margin: 0 4pt;
+  border-bottom: 1px dotted #a9a4b6;
+  transform: translateY(-2.5pt);
+}
+.toc-col a::after{
+  content: target-counter(attr(href url), page);
+  flex: 0 0 auto;
+  font-size: 9.2pt; color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------- PÁGINAS DE TOMO -------------------------- */
+section.tomo{ break-before: page; text-align: center; }
+.tomo-inner{ padding-top: 258pt; }
+.tomo-label{
+  font-weight: 700; font-size: 12.5pt; letter-spacing: .42em;
+  padding-left: .42em; text-transform: uppercase; margin-bottom: 18pt;
+}
+.tomo-title{
+  font-weight: 700; font-size: 28pt; letter-spacing: .04em;
+  line-height: 1.16; margin: 0 auto 20pt; max-width: 86%;
+}
+.tomo-orn{ height: 26pt; margin: 0 auto 20pt; }
+.tomo-epi{
+  font-style: italic; font-size: 11.5pt; color: var(--ink-soft);
+  max-width: 340pt; margin: 0 auto; line-height: 1.72;
+}
+
+/* ------------------------- CABECERA DE CAPÍTULO ----------------------- */
+section.chapter{ break-before: page; }
+.ch-head{
+  padding-top: var(--hp);
+  margin-bottom: 20pt;
+  text-align: center;
+  break-inside: avoid;
+}
+.ch-num{
+  font-weight: 700; font-size: 9.3pt;
+  letter-spacing: .34em; padding-left: .34em;
+  text-transform: uppercase;
+  margin-bottom: 9pt;
+}
+.ch-title{
+  font-weight: 700; font-size: 20.5pt; line-height: 1.16;
+  margin: 0 auto; max-width: 86%;
+  break-after: avoid;
+}
+.ch-orn{ height: 22pt; margin: 13pt auto 0; }
+.ch-orn svg{ display:block; margin: 0 auto; }
+
+/* ------------------------------ CUERPO -------------------------------- */
+.body{
+  hyphens: auto; -webkit-hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
+}
+.body p{
+  margin: 0 0 var(--ps) 0;
+  text-align: justify;
+  text-indent: 0;
+  orphans: 2; widows: 2;
+}
+/* inscripciones (líneas de ley, cartas, sellos): centradas y entintadas */
+.body p.q{
+  text-align: center;
+  font-weight: 700;
+  text-indent: 0;
+  max-width: 92%;
+  margin: 0.72em auto calc(var(--ps) + 0.55em);
+  line-height: calc(var(--lh) * 1.06);
+  break-inside: avoid;
+}
+
+/* colores por energía (cabeceras + inscripciones) */
+.t-ether    .ch-num, .t-ether    .body p.q{ color:#3e5c94; }
+.t-vacio    .ch-num, .t-vacio    .body p.q{ color:#574784; }
+.t-luz      .ch-num, .t-luz      .body p.q{ color:#8a6d25; }
+.t-sombra   .ch-num, .t-sombra   .body p.q{ color:#55507a; }
+.t-gravedad .ch-num, .t-gravedad .body p.q{ color:#3d5674; }
+.t-memoria  .ch-num, .t-memoria  .body p.q{ color:#5f6c88; }
+.t-ether    .tomo-label{ color:#3e5c94; } .t-luz .tomo-label{ color:#8a6d25; }
+.t-vacio    .tomo-label{ color:#574784; }
+
+/* --------------------------- PÁGINA FINAL ----------------------------- */
+section.fin{ break-before: page; text-align: center; }
+.fin-inner{ padding-top: 210pt; }
+.fin-label{
+  font-weight: 700; font-size: 11.5pt; letter-spacing: .40em;
+  padding-left: .40em; color:#574784; margin-bottom: 22pt;
+}
+.fin-title{ font-weight: 700; font-size: 30pt; letter-spacing: .05em; margin: 0 0 10pt; }
+.fin-sub{ font-weight: 700; font-size: 16pt; color:#3e5c94; margin: 0 0 30pt; }
+.fin-orn{ height: 30pt; margin: 0 auto 30pt; }
+.fin p{ font-size: 10.6pt; margin: 0 0 8pt; }
+.fin p.small{ font-size: 9pt; color: var(--ink-soft); margin-top: 34pt; }
